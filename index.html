@@ -98,6 +98,24 @@
     </div>
   </section>
 
+  <section class="bagian" id="tugas">
+    <div class="bagian-judul">
+      <div class="ikon ikon-persik"><i class="fa-solid fa-clipboard-list"></i></div>
+      <div>
+        <h2>Daftar Tugas</h2>
+        <p>Tugas Informatika dari Mr Bee untuk tiap kelas. Pilih kelasmu untuk melihat tugasnya.</p>
+      </div>
+    </div>
+    <div class="kartu-besar">
+      <div class="latihan-kelas tugas-kelas" id="tugasKelas">
+        <button type="button" class="tombol-kelas" data-kelas-tugas="7">Kelas 7</button>
+        <button type="button" class="tombol-kelas" data-kelas-tugas="8">Kelas 8</button>
+        <button type="button" class="tombol-kelas" data-kelas-tugas="9">Kelas 9</button>
+      </div>
+      <div class="tugas-daftar" id="tugasDaftar"></div>
+    </div>
+  </section>
+
   <section class="bagian" id="materi">
     <div class="bagian-judul">
       <div class="ikon ikon-persik"><i class="fa-solid fa-book-open"></i></div>
@@ -170,6 +188,7 @@
 <a class="wa-melayang" id="tombolWa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Hubungi Mr Bee</a>
 
 <script src="pengumuman.js"></script>
+<script src="tugas.js"></script>
 <script src="soal-latihan.js"></script>
 <script>
 
@@ -222,6 +241,65 @@ document.querySelectorAll("[data-materi]").forEach(function (kartu) {
   tombol.addEventListener("click", function () {
     terapkan(!document.body.classList.contains("gelap"));
   });
+})();
+
+/* ===== Daftar tugas per kelas (data tugas di tugas.js) ===== */
+(function () {
+  var wadah = document.getElementById("tugasDaftar");
+  var tombolKelas = document.getElementById("tugasKelas").querySelectorAll(".tombol-kelas");
+
+  function tampilTugas(kelas) {
+    tombolKelas.forEach(function (b) {
+      b.classList.toggle("aktif", b.getAttribute("data-kelas-tugas") === kelas);
+    });
+    wadah.innerHTML = "";
+    var daftar = (typeof DAFTAR_TUGAS !== "undefined" && DAFTAR_TUGAS[kelas]) || [];
+    if (!daftar.length) {
+      var kosong = document.createElement("p");
+      kosong.className = "tugas-kosong";
+      kosong.textContent = "Belum ada tugas untuk Kelas " + kelas + ". Santai dulu, tetap semangat belajar ya.";
+      wadah.appendChild(kosong);
+      return;
+    }
+    daftar.forEach(function (t) {
+      var kartu = document.createElement("div");
+      kartu.className = "tugas-kartu";
+      var judul = document.createElement("h3");
+      judul.textContent = t.judul || "Tugas Informatika";
+      kartu.appendChild(judul);
+      if (t.keterangan) {
+        var keterangan = document.createElement("p");
+        keterangan.textContent = t.keterangan;
+        kartu.appendChild(keterangan);
+      }
+      if (t.tenggat) {
+        var tenggat = document.createElement("span");
+        tenggat.className = "tugas-tenggat";
+        var ikonKalender = document.createElement("i");
+        ikonKalender.className = "fa-solid fa-calendar-day";
+        tenggat.appendChild(ikonKalender);
+        tenggat.appendChild(document.createTextNode(" Tenggat: " + t.tenggat));
+        kartu.appendChild(tenggat);
+      }
+      if (t.tautan) {
+        var tautan = document.createElement("a");
+        tautan.className = "buka buka-persik tugas-tautan";
+        tautan.setAttribute("href", t.tautan);
+        tautan.setAttribute("target", "_blank");
+        tautan.setAttribute("rel", "noopener");
+        tautan.innerHTML = 'Buka Tautan <i class="fa-solid fa-arrow-up-right-from-square"></i>';
+        kartu.appendChild(tautan);
+      }
+      wadah.appendChild(kartu);
+    });
+  }
+
+  tombolKelas.forEach(function (b) {
+    b.addEventListener("click", function () {
+      tampilTugas(b.getAttribute("data-kelas-tugas"));
+    });
+  });
+  tampilTugas("7");
 })();
 
 /* ===== Latihan soal mandiri (bank soal di soal-latihan.js) ===== */

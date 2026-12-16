@@ -243,6 +243,35 @@
   .materi-kartu p { font-size:13.5px; font-weight:700; color:#655C96; line-height:1.55; margin-top:5px; flex:1; }
   .materi-catatan { font-size:12.5px; font-weight:800; color:#B55F12; margin-top:13px; }
 
+  /* ===== Daftar tugas ===== */
+  .tugas-kelas { margin-top:0; }
+  .tugas-daftar { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:20px; }
+  .tugas-kartu {
+    display:flex; flex-direction:column; align-items:flex-start;
+    border-radius:28px; padding:22px 20px;
+    background:linear-gradient(155deg,#FFFFFF,#FFF6EC);
+    box-shadow:9px 12px 24px rgba(109,88,196,.17),
+      -6px -6px 15px rgba(255,255,255,.85),
+      inset 3px 3px 6px rgba(255,255,255,1),
+      inset -5px -6px 11px rgba(230,170,110,.22);
+  }
+  .tugas-kartu h3 { font-size:18px; font-weight:900; color:#372E63; line-height:1.35; overflow-wrap:anywhere; }
+  .tugas-kartu p { font-size:13.5px; font-weight:700; color:#655C96; line-height:1.55; margin-top:6px; flex:1; overflow-wrap:anywhere; }
+  .tugas-tenggat {
+    display:inline-block; margin-top:14px; padding:7px 15px; border-radius:999px;
+    font-size:12.5px; font-weight:900; color:#B55F12; background:#FFF0E0;
+    box-shadow:inset 3px 3px 7px rgba(230,170,110,.35), inset -3px -3px 7px rgba(255,255,255,.95);
+    overflow-wrap:anywhere;
+  }
+  .tugas-tautan { margin-top:14px; text-decoration:none; }
+  .tugas-kosong {
+    grid-column:1 / -1; text-align:center;
+    font-size:14.5px; font-weight:800; color:#655C96; line-height:1.6;
+    border-radius:26px; padding:24px 20px;
+    background:linear-gradient(155deg,#FFFFFF,#F4EFFF);
+    box-shadow:inset 4px 5px 11px rgba(160,140,230,.28), inset -4px -4px 10px rgba(255,255,255,.95);
+  }
+
   /* ===== Latihan soal ===== */
   .latihan-kelas { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
   .tombol-kelas {
@@ -387,12 +416,13 @@
       inset 0 -6px 12px rgba(0,0,0,.35);
   }
   body.gelap .nav-nama, body.gelap h1, body.gelap .app h2,
-  body.gelap .bagian-judul h2, body.gelap .materi-kartu h3,
+  body.gelap .bagian-judul h2, body.gelap .materi-kartu h3, body.gelap .tugas-kartu h3,
   body.gelap .latihan-soal, body.gelap .latihan-lingkaran .angka { color:#F2EFFF; }
   body.gelap .nav-sub, body.gelap .latihan-progres, body.gelap .jadwal-hari .hari,
   body.gelap .latihan-lingkaran .label { color:#A79BD1; }
   body.gelap .sub, body.gelap .app p, body.gelap .bagian-judul p,
-  body.gelap .materi-kartu p, body.gelap .latihan-hasil p { color:#B9B0E4; }
+  body.gelap .materi-kartu p, body.gelap .latihan-hasil p,
+  body.gelap .tugas-kartu p, body.gelap .tugas-kosong { color:#B9B0E4; }
   body.gelap .nav-logo, body.gelap .nav-ikon, body.gelap .logo-wrap,
   body.gelap .tombol-tema, body.gelap .latihan-lingkaran {
     background:linear-gradient(150deg,#3A3266,#2C2650);
@@ -409,7 +439,7 @@
       inset 3px 3px 7px rgba(255,255,255,.10),
       inset -6px -7px 14px rgba(0,0,0,.38);
   }
-  body.gelap .jadwal-hari, body.gelap .materi-kartu, body.gelap .opsi {
+  body.gelap .jadwal-hari, body.gelap .materi-kartu, body.gelap .opsi, body.gelap .tugas-kartu {
     background:linear-gradient(155deg,#3A3266,#2E2854);
     box-shadow:8px 11px 22px rgba(0,0,0,.45),
       -5px -5px 13px rgba(139,124,240,.13),
@@ -440,12 +470,17 @@
   body.gelap .latihan-skor-chip { color:#DCD2FF; background:#3A3266;
     box-shadow:inset 3px 3px 7px rgba(0,0,0,.40), inset -3px -3px 7px rgba(255,255,255,.10); }
   body.gelap .materi-catatan { color:#FFC98A; }
+  body.gelap .tugas-tenggat { color:#FFD9A8; background:#4A3A1E;
+    box-shadow:inset 3px 3px 7px rgba(0,0,0,.40), inset -3px -3px 7px rgba(255,255,255,.08); }
+  body.gelap .tugas-kosong { background:linear-gradient(155deg,#322B5C,#2B2450);
+    box-shadow:inset 4px 5px 11px rgba(0,0,0,.40), inset -4px -4px 10px rgba(255,255,255,.08); }
   body.gelap .kaki { color:#A79BD1; }
   body.gelap .kaki b { color:#DCD2FF; }
 
   @media (max-width:900px) {
     .jadwal-grid { grid-template-columns:1fr 1fr; }
     .materi-grid { grid-template-columns:1fr; }
+    .tugas-daftar { grid-template-columns:1fr; }
   }
   @media (max-width:620px) {
     .pengumuman { border-radius:28px; padding:14px 16px; font-size:13.5px; margin-top:22px; }
