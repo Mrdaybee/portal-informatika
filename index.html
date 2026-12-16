@@ -103,14 +103,28 @@
       <div class="ikon ikon-persik"><i class="fa-solid fa-clipboard-list"></i></div>
       <div>
         <h2>Daftar Tugas</h2>
-        <p>Tugas Informatika dari Mr Bee untuk tiap kelas. Pilih kelasmu untuk melihat tugasnya.</p>
+        <p>Tugas Informatika dari Mr Bee untuk tiap kelas. Pilih kelasmu, misalnya 7A, untuk melihat tugasnya.</p>
       </div>
     </div>
     <div class="kartu-besar">
-      <div class="latihan-kelas tugas-kelas" id="tugasKelas">
-        <button type="button" class="tombol-kelas" data-kelas-tugas="7">Kelas 7</button>
-        <button type="button" class="tombol-kelas" data-kelas-tugas="8">Kelas 8</button>
-        <button type="button" class="tombol-kelas" data-kelas-tugas="9">Kelas 9</button>
+      <div class="tugas-kelas" id="tugasKelas">
+        <div class="tugas-baris">
+          <span class="tugas-tingkat">Kelas 7</span>
+          <button type="button" class="tombol-kelas" data-kelas-tugas="7A">7A</button>
+          <button type="button" class="tombol-kelas" data-kelas-tugas="7B">7B</button>
+          <button type="button" class="tombol-kelas" data-kelas-tugas="7C">7C</button>
+        </div>
+        <div class="tugas-baris">
+          <span class="tugas-tingkat">Kelas 8</span>
+          <button type="button" class="tombol-kelas" data-kelas-tugas="8A">8A</button>
+          <button type="button" class="tombol-kelas" data-kelas-tugas="8B">8B</button>
+          <button type="button" class="tombol-kelas" data-kelas-tugas="8C">8C</button>
+        </div>
+        <div class="tugas-baris">
+          <span class="tugas-tingkat">Kelas 9</span>
+          <button type="button" class="tombol-kelas" data-kelas-tugas="9A">9A</button>
+          <button type="button" class="tombol-kelas" data-kelas-tugas="9B">9B</button>
+        </div>
       </div>
       <div class="tugas-daftar" id="tugasDaftar"></div>
     </div>
@@ -243,7 +257,7 @@ document.querySelectorAll("[data-materi]").forEach(function (kartu) {
   });
 })();
 
-/* ===== Daftar tugas per kelas (data tugas di tugas.js) ===== */
+/* ===== Daftar tugas per rombel (data tugas di tugas.js) ===== */
 (function () {
   var wadah = document.getElementById("tugasDaftar");
   var tombolKelas = document.getElementById("tugasKelas").querySelectorAll(".tombol-kelas");
@@ -299,7 +313,7 @@ document.querySelectorAll("[data-materi]").forEach(function (kartu) {
       tampilTugas(b.getAttribute("data-kelas-tugas"));
     });
   });
-  tampilTugas("7");
+  tampilTugas("7A");
 })();
 
 /* ===== Latihan soal mandiri (bank soal di soal-latihan.js) ===== */
