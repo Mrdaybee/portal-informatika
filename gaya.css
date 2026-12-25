@@ -495,3 +495,96 @@
     .nav-ikon { padding:0 12px; font-size:12.5px; }
     .wa-melayang { right:14px; bottom:14px; padding:13px 18px; }
   }
+
+/* ===== Tema Informatika: navy sirkuit neon ===== */
+body, body.gelap {
+  background:
+    radial-gradient(circle at 85% 8%, rgba(0,229,255,.14), transparent 34%),
+    radial-gradient(circle at 8% 30%, rgba(0,255,170,.10), transparent 30%),
+    linear-gradient(rgba(0,229,255,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.055) 1px, transparent 1px),
+    linear-gradient(160deg, #050B1E 0%, #0A1735 48%, #06122B 100%);
+  background-size: auto, auto, 34px 34px, 34px 34px, auto;
+  color: #E8F4FF;
+}
+.blob { display: none; }
+.navbar, body.gelap .navbar {
+  background: rgba(6,17,40,.82);
+  border-bottom: 1px solid rgba(0,229,255,.28);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+.nav-nama, body.gelap .nav-nama { color: #FFFFFF; }
+.nav-sub, body.gelap .nav-sub { color: #00E5FF; font-family: Consolas, Menlo, monospace; letter-spacing: 2px; }
+.nav-ikon, .tombol-tema, body.gelap .nav-ikon, body.gelap .tombol-tema {
+  background: rgba(0,229,255,.10); color: #7DF3FF;
+  border: 1px solid rgba(0,229,255,.35); box-shadow: none;
+}
+.logo-wrap, body.gelap .logo-wrap {
+  background: rgba(255,255,255,.96);
+  border: 2px solid rgba(0,229,255,.55);
+  box-shadow: 0 0 0 6px rgba(0,229,255,.08), 0 0 34px rgba(0,229,255,.35);
+}
+.badge {
+  background: rgba(0,255,170,.10); color: #5CFFC0;
+  border: 1px solid rgba(0,255,170,.45);
+  font-family: Consolas, Menlo, monospace; letter-spacing: .4px;
+}
+h1, body.gelap h1 { color: #FFFFFF; font-family: Consolas, Menlo, monospace; letter-spacing: -1px; }
+h1 .grad {
+  background: linear-gradient(90deg, #00E5FF, #00FFAA);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.sub, body.gelap .sub { color: #A9C6E8; }
+.pengumuman {
+  background: rgba(0,229,255,.08); color: #D9F7FF;
+  border: 1px solid rgba(0,229,255,.40); box-shadow: none;
+}
+.app, .kartu-besar, .materi-kartu,
+body.gelap .app, body.gelap .kartu-besar, body.gelap .materi-kartu {
+  background: linear-gradient(165deg, rgba(16,36,78,.92), rgba(8,20,48,.94));
+  border: 1px solid rgba(0,229,255,.30);
+  box-shadow: 0 14px 34px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.07);
+  position: relative;
+}
+.app::before, .materi-kartu::before {
+  content: ""; position: absolute; top: 14px; right: 16px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #FF5F57; box-shadow: 16px 0 0 #FEBC2E, 32px 0 0 #28C840;
+  opacity: .9;
+}
+.app:hover, .materi-kartu:hover {
+  border-color: rgba(0,255,170,.65);
+  box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 24px rgba(0,229,255,.22);
+}
+.app h2, .bagian-judul h2, .materi-kartu h3,
+body.gelap .app h2, body.gelap .bagian-judul h2, body.gelap .materi-kartu h3 { color: #FFFFFF; }
+.app p, .bagian-judul p, .materi-kartu p,
+body.gelap .app p, body.gelap .bagian-judul p, body.gelap .materi-kartu p { color: #A9C6E8; }
+.ikon-ungu, .ikon-persik, .ikon-hijau {
+  background: rgba(0,229,255,.12); color: #00E5FF;
+  border: 1px solid rgba(0,229,255,.45); box-shadow: 0 0 18px rgba(0,229,255,.22);
+}
+.ikon-persik { background: rgba(255,0,170,.10); color: #FF6FD8; border-color: rgba(255,0,170,.40); box-shadow: 0 0 18px rgba(255,0,170,.18); }
+.ikon-hijau { background: rgba(0,255,170,.10); color: #00FFAA; border-color: rgba(0,255,170,.42); box-shadow: 0 0 18px rgba(0,255,170,.18); }
+.buka, .buka-ungu, .buka-persik, .buka-hijau, .tombol-clay {
+  background: linear-gradient(90deg, #00B8D9, #00D99A); color: #03202B;
+  border: none; box-shadow: 0 8px 22px rgba(0,229,255,.28); font-weight: 900;
+}
+.jadwal-hari, .tugas-kartu, .opsi,
+body.gelap .jadwal-hari, body.gelap .tugas-kartu, body.gelap .opsi {
+  background: rgba(0,229,255,.06); border: 1px solid rgba(0,229,255,.22);
+  box-shadow: none; color: #E8F4FF;
+}
+.hari, body.gelap .jadwal-hari .hari { color: #7DF3FF; font-family: Consolas, Menlo, monospace; }
+.chip { background: rgba(0,255,170,.14); color: #5CFFC0; border: 1px solid rgba(0,255,170,.40); }
+.tombol-kelas, body.gelap .tombol-kelas {
+  background: rgba(0,229,255,.08); color: #BDEFFF;
+  border: 1px solid rgba(0,229,255,.35); box-shadow: none;
+}
+.tombol-kelas.aktif, body.gelap .tombol-kelas.aktif {
+  background: linear-gradient(90deg, #00B8D9, #00D99A); color: #03202B; border-color: transparent;
+}
+.latihan-soal, body.gelap .latihan-soal { color: #FFFFFF; }
+.kaki, body.gelap .kaki { color: #7E9CC4; }
+.kaki b, body.gelap .kaki b { color: #D9F7FF; }
