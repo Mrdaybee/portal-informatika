@@ -22,6 +22,7 @@
   </div>
   <div class="nav-kanan">
     <div class="nav-ikon"><i class="fa-solid fa-laptop-code"></i> Informatika</div>
+    <button type="button" class="tombol-tema" id="tombolTema" aria-label="Ganti ke mode terang"><i class="fa-solid fa-sun"></i></button>
   </div>
 </nav>
 
@@ -236,6 +237,25 @@ document.querySelectorAll("[data-materi]").forEach(function (kartu) {
   var pesan = encodeURIComponent("Halo Mr Bee, saya siswa SMP Bhakti Pertiwi. Saya butuh bantuan soal Portal Informatika.");
   tombol.setAttribute("href", "https://wa.me/" + nomor + "?text=" + pesan);
   tombol.classList.add("tampil");
+})();
+
+
+/* ===== Mode gelap terang ===== */
+(function () {
+  var tombol = document.getElementById("tombolTema");
+  var ikon = tombol.querySelector("i");
+  function terapkan(terang) {
+    document.body.classList.toggle("terang", terang);
+    ikon.className = terang ? "fa-solid fa-moon" : "fa-solid fa-sun";
+    tombol.setAttribute("aria-label", terang ? "Ganti ke mode gelap" : "Ganti ke mode terang");
+    try { localStorage.setItem("portal-tema", terang ? "terang" : "gelap"); } catch (e) {}
+  }
+  var tersimpan = null;
+  try { tersimpan = localStorage.getItem("portal-tema"); } catch (e) {}
+  terapkan(tersimpan === "terang");
+  tombol.addEventListener("click", function () {
+    terapkan(!document.body.classList.contains("terang"));
+  });
 })();
 
 /* ===== Daftar tugas per rombel (data tugas di tugas.js) ===== */

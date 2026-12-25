@@ -590,7 +590,7 @@ body.gelap .jadwal-hari, body.gelap .tugas-kartu, body.gelap .opsi {
 .kaki b, body.gelap .kaki b { color: #D9F7FF; }
 
 /* ===== Mode terang Informatika ===== */
-body, body.gelap {
+body.terang {
   background:
     radial-gradient(circle at 85% 8%, rgba(0,184,217,.16), transparent 34%),
     radial-gradient(circle at 8% 30%, rgba(0,217,154,.14), transparent 30%),
@@ -600,53 +600,59 @@ body, body.gelap {
   background-size: auto, auto, 34px 34px, 34px 34px, auto;
   color: #10233F;
 }
-.navbar, body.gelap .navbar {
+body.terang .navbar, body.terang .navbar {
   background: rgba(255,255,255,.88);
   border-bottom: 1px solid rgba(0,140,190,.28);
   box-shadow: 0 8px 26px rgba(10,50,100,.10);
 }
-.nav-nama, body.gelap .nav-nama { color: #0A2547; }
-.nav-sub, body.gelap .nav-sub { color: #0086A8; }
-.nav-ikon, body.gelap .nav-ikon {
+body.terang .nav-nama, body.terang .nav-nama { color: #0A2547; }
+body.terang .nav-sub, body.terang .nav-sub { color: #0086A8; }
+body.terang .nav-ikon, body.terang .nav-ikon {
   background: rgba(0,184,217,.10); color: #00708C;
   border: 1px solid rgba(0,140,190,.35);
 }
-.tombol-tema { display: none; }
-.logo-wrap, body.gelap .logo-wrap {
+
+body.terang .logo-wrap, body.terang .logo-wrap {
   background: #FFFFFF; border: 2px solid rgba(0,160,210,.45);
   box-shadow: 0 0 0 6px rgba(0,184,217,.10), 0 14px 30px rgba(10,80,140,.16);
 }
-.badge { background: rgba(0,217,154,.14); color: #047857; border-color: rgba(0,180,130,.45); }
-h1, body.gelap h1 { color: #0A2547; }
-h1 .grad { background: linear-gradient(90deg, #0090C8, #00B37E); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.sub, body.gelap .sub { color: #47617F; }
-.pengumuman { background: rgba(0,184,217,.10); color: #0A3A55; border-color: rgba(0,140,190,.40); }
-.app, .kartu-besar, .materi-kartu,
-body.gelap .app, body.gelap .kartu-besar, body.gelap .materi-kartu {
+body.terang .badge { background: rgba(0,217,154,.14); color: #047857; border-color: rgba(0,180,130,.45); }
+body.terang h1 { color: #0A2547; }
+body.terang h1 .grad { background: linear-gradient(90deg, #0090C8, #00B37E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+body.terang .sub { color: #47617F; }
+body.terang .pengumuman { background: rgba(0,184,217,.10); color: #0A3A55; border-color: rgba(0,140,190,.40); }
+body.terang .app, .kartu-besar, .materi-kartu,
+body.terang .app, body.terang .kartu-besar, body.terang .materi-kartu {
   background: linear-gradient(165deg, #FFFFFF, #F2F8FF);
   border: 1px solid rgba(0,140,190,.30);
   box-shadow: 0 14px 30px rgba(10,60,120,.12), inset 0 1px 0 #FFFFFF;
 }
-.app:hover, .materi-kartu:hover {
+body.terang .app:hover, .materi-kartu:hover {
   border-color: rgba(0,180,130,.65);
   box-shadow: 0 18px 36px rgba(10,60,120,.16), 0 0 22px rgba(0,184,217,.18);
 }
-.app h2, .bagian-judul h2, .materi-kartu h3,
-body.gelap .app h2, body.gelap .bagian-judul h2, body.gelap .materi-kartu h3 { color: #0A2547; }
-.app p, .bagian-judul p, .materi-kartu p,
-body.gelap .app p, body.gelap .bagian-judul p, body.gelap .materi-kartu p { color: #47617F; }
-.ikon-ungu { background: rgba(0,184,217,.12); color: #0086A8; border-color: rgba(0,140,190,.45); box-shadow: none; }
-.ikon-persik { background: rgba(219,39,119,.10); color: #C2187A; border-color: rgba(219,39,119,.38); box-shadow: none; }
-.ikon-hijau { background: rgba(0,217,154,.14); color: #047857; border-color: rgba(0,180,130,.45); box-shadow: none; }
-.jadwal-hari, .tugas-kartu, .opsi,
-body.gelap .jadwal-hari, body.gelap .tugas-kartu, body.gelap .opsi {
+body.terang .app h2, .bagian-judul h2, .materi-kartu h3,
+body.terang .app h2, body.terang .bagian-judul h2, body.terang .materi-kartu h3 { color: #0A2547; }
+body.terang .app p, .bagian-judul p, .materi-kartu p,
+body.terang .app p, body.terang .bagian-judul p, body.terang .materi-kartu p { color: #47617F; }
+body.terang .ikon-ungu { background: rgba(0,184,217,.12); color: #0086A8; border-color: rgba(0,140,190,.45); box-shadow: none; }
+body.terang .ikon-persik { background: rgba(219,39,119,.10); color: #C2187A; border-color: rgba(219,39,119,.38); box-shadow: none; }
+body.terang .ikon-hijau { background: rgba(0,217,154,.14); color: #047857; border-color: rgba(0,180,130,.45); box-shadow: none; }
+body.terang .jadwal-hari, .tugas-kartu, .opsi,
+body.terang .jadwal-hari, body.terang .tugas-kartu, body.terang .opsi {
   background: rgba(0,184,217,.06); border: 1px solid rgba(0,140,190,.24); color: #10233F;
 }
-.hari, body.gelap .jadwal-hari .hari { color: #0086A8; }
-.chip { background: rgba(0,217,154,.16); color: #047857; border-color: rgba(0,180,130,.45); }
-.tombol-kelas, body.gelap .tombol-kelas {
+body.terang .hari { color: #0086A8; }
+body.terang .chip { background: rgba(0,217,154,.16); color: #047857; border-color: rgba(0,180,130,.45); }
+body.terang .tombol-kelas {
   background: rgba(0,184,217,.08); color: #0A4A66; border: 1px solid rgba(0,140,190,.38);
 }
-.latihan-soal, body.gelap .latihan-soal { color: #0A2547; }
-.kaki, body.gelap .kaki { color: #647E9C; }
-.kaki b, body.gelap .kaki b { color: #0A2547; }
+body.terang .latihan-soal { color: #0A2547; }
+body.terang .kaki { color: #647E9C; }
+body.terang .kaki b { color: #0A2547; }
+
+/* Logo tengah transparan tanpa border bulat */
+.logo-wrap, body.gelap .logo-wrap, body.terang .logo-wrap {
+  background: transparent; border: none; box-shadow: none; border-radius: 0;
+}
+.tombol-tema { display: inline-flex; }
