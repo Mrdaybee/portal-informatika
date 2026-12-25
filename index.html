@@ -26,6 +26,13 @@
   </div>
 </nav>
 
+<nav class="menu-tab" id="menuTab">
+  <button type="button" class="tab-tombol aktif" data-tab="tab-beranda"><i class="fa-solid fa-house"></i> Beranda</button>
+  <button type="button" class="tab-tombol" data-tab="jadwal"><i class="fa-solid fa-calendar-days"></i> Jadwal</button>
+  <button type="button" class="tab-tombol" data-tab="tugas"><i class="fa-solid fa-clipboard-list"></i> Tugas</button>
+  <button type="button" class="tab-tombol" data-tab="materi"><i class="fa-solid fa-book-open"></i> Materi</button>
+  <button type="button" class="tab-tombol" data-tab="latihan"><i class="fa-solid fa-dumbbell"></i> Latihan</button>
+</nav>
 <div class="wrap">
   <div class="hero">
     <div class="logo-wrap"><img src="https://raw.githubusercontent.com/Mrdaybee/logo-sekolah/main/logo-sekolah-smp-tajam.png" alt="Logo SMP Bhakti Pertiwi"></div>
@@ -39,6 +46,7 @@
     <span id="pengumumanTeks"></span>
   </div>
 
+  <section class="bagian-tab" id="tab-beranda">
   <div class="grid">
     <a class="app" href="https://script.google.com/macros/s/AKfycbyEBRXXme-ow_p2ayycns65Lcvc6z6UPNSvYfwcrTbc2JvTs_kTu9tFDolLRbpVOU5v-Q/exec">
       <div class="app-atas">
@@ -66,9 +74,9 @@
       <span class="buka buka-hijau">Buka <i class="fa-solid fa-arrow-right"></i></span>
     </a>
   </div>
+  </section>
 
-
-  <section class="bagian" id="jadwal">
+  <section class="bagian bagian-tab" id="jadwal">
     <div class="bagian-judul">
       <div class="ikon ikon-ungu"><i class="fa-solid fa-calendar-days"></i></div>
       <div>
@@ -98,7 +106,7 @@
     </div>
   </section>
 
-  <section class="bagian" id="tugas">
+  <section class="bagian bagian-tab" id="tugas">
     <div class="bagian-judul">
       <div class="ikon ikon-persik"><i class="fa-solid fa-clipboard-list"></i></div>
       <div>
@@ -130,7 +138,7 @@
     </div>
   </section>
 
-  <section class="bagian" id="materi">
+  <section class="bagian bagian-tab" id="materi">
     <div class="bagian-judul">
       <div class="ikon ikon-persik"><i class="fa-solid fa-book-open"></i></div>
       <div>
@@ -160,7 +168,7 @@
     </div>
   </section>
 
-  <section class="bagian" id="latihan">
+  <section class="bagian bagian-tab" id="latihan">
     <div class="bagian-judul">
       <div class="ikon ikon-hijau"><i class="fa-solid fa-dumbbell"></i></div>
       <div>
@@ -205,6 +213,24 @@
 <script src="tugas.js"></script>
 <script src="soal-latihan.js"></script>
 <script>
+
+
+/* ===== Menu tab ===== */
+(function () {
+  var tombol = document.querySelectorAll(".tab-tombol");
+  function bukaTab(id) {
+    tombol.forEach(function (b) { b.classList.toggle("aktif", b.getAttribute("data-tab") === id); });
+    document.querySelectorAll(".bagian-tab").forEach(function (sec) {
+      sec.style.display = sec.id === id ? "" : "none";
+    });
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+  }
+  tombol.forEach(function (b) {
+    b.addEventListener("click", function () { bukaTab(b.getAttribute("data-tab")); window.scrollTo({top:0, behavior:"smooth"}); });
+  });
+  var awal = (location.hash || "").replace("#", "");
+  bukaTab(document.getElementById(awal) && awal !== "tab-beranda" ? awal : "tab-beranda");
+})();
 
 /* ===== Pengumuman ===== */
 (function () {

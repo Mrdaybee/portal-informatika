@@ -733,3 +733,55 @@ h1 { font-size: clamp(30px, 6vw, 46px); line-height: 1.08; margin: 10px 0 8px; }
   .app h2 { margin: 0 0 4px; }
   .buka { margin-top: 8px; }
 }
+
+/* ===== Menu tab atas ===== */
+.menu-tab {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  padding: 12px 14px;
+  background: rgba(6,17,40,.86); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,229,255,.22);
+}
+body.terang .menu-tab { background: rgba(255,255,255,.90); border-bottom-color: rgba(0,140,190,.25); }
+.tab-tombol {
+  border: 1px solid rgba(0,229,255,.35); background: rgba(0,229,255,.07);
+  color: #BDEFFF; font-family: inherit; font-weight: 800; font-size: 14px;
+  padding: 10px 20px; border-radius: 999px; cursor: pointer;
+  transition: all .2s ease;
+}
+body.terang .tab-tombol { color: #0A4A66; border-color: rgba(0,140,190,.38); background: rgba(0,184,217,.08); }
+.tab-tombol:hover { border-color: rgba(0,255,170,.65); }
+.tab-tombol.aktif {
+  background: linear-gradient(90deg, #00B8D9, #00D99A); color: #03202B; border-color: transparent;
+}
+.bagian-tab { margin-top: 8px; }
+@media (max-width: 720px) {
+  .menu-tab { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding: 10px 12px; scrollbar-width: none; }
+  .menu-tab::-webkit-scrollbar { display: none; }
+  .tab-tombol { padding: 9px 16px; font-size: 13px; white-space: nowrap; }
+}
+
+/* ===== Warna font menyesuaikan mode ===== */
+body { color: #E8F4FF; }
+body h1, body h2, body h3, body .nav-nama, body .app h2, body .bagian-judul h2,
+body .materi-kartu h3, body .tugas-kartu h3, body .latihan-soal,
+body .latihan-lingkaran .angka, body .opsi, body .tugas-tingkat { color: #FFFFFF; }
+body p, body .sub, body .app p, body .bagian-judul p, body .materi-kartu p,
+body .tugas-kartu p, body .latihan-hasil p, body .tugas-kosong { color: #A9C6E8; }
+body .kaki { color: #7E9CC4; } body .kaki b { color: #D9F7FF; }
+body .latihan-progres, body .jadwal-hari .hari { color: #7DF3FF; }
+body .latihan-skor-chip { color: #BDEFFF; background: rgba(0,229,255,.12); border: 1px solid rgba(0,229,255,.35); }
+body .tugas-tenggat { color: #FFD9A8; background: rgba(255,170,0,.12); border: 1px solid rgba(255,170,0,.35); }
+body.terang { color: #10233F; }
+body.terang h1, body.terang h2, body.terang h3, body.terang .nav-nama,
+body.terang .app h2, body.terang .bagian-judul h2, body.terang .materi-kartu h3,
+body.terang .tugas-kartu h3, body.terang .latihan-soal,
+body.terang .latihan-lingkaran .angka, body.terang .opsi,
+body.terang .tugas-tingkat { color: #0A2547; }
+body.terang p, body.terang .sub, body.terang .app p, body.terang .bagian-judul p,
+body.terang .materi-kartu p, body.terang .tugas-kartu p,
+body.terang .latihan-hasil p, body.terang .tugas-kosong { color: #47617F; }
+body.terang .kaki { color: #647E9C; } body.terang .kaki b { color: #0A2547; }
+body.terang .latihan-progres, body.terang .jadwal-hari .hari { color: #0086A8; }
+body.terang .latihan-skor-chip { color: #0A4A66; background: rgba(0,184,217,.12); border-color: rgba(0,140,190,.38); }
+body.terang .tugas-tenggat { color: #92580A; background: rgba(255,170,0,.16); border-color: rgba(200,130,0,.40); }
