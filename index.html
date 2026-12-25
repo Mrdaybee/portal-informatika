@@ -28,7 +28,7 @@
   <button type="button" class="tab-tombol" data-tab="latihan"><i class="fa-solid fa-dumbbell"></i> Latihan</button>
 </nav>
   <div class="nav-kanan">
-    <div class="nav-ikon"><i class="fa-solid fa-laptop-code"></i> Informatika</div>
+    <button type="button" class="nav-ikon" id="tombolMenuTab" aria-expanded="false"><i class="fa-solid fa-laptop-code"></i> Informatika <i class="fa-solid fa-chevron-down panah-menu"></i></button>
     <button type="button" class="tombol-tema" id="tombolTema" aria-label="Ganti ke mode terang"><i class="fa-solid fa-sun"></i></button>
   </div>
 </nav>
@@ -230,6 +230,25 @@
   });
   var awal = (location.hash || "").replace("#", "");
   bukaTab(document.getElementById(awal) && awal !== "tab-beranda" ? awal : "tab-beranda");
+})();
+
+
+/* ===== Tombol Informatika buka tutup tab ===== */
+(function () {
+  var tombol = document.getElementById("tombolMenuTab");
+  var menu = document.querySelector(".menu-tab-di-navbar");
+  tombol.addEventListener("click", function () {
+    var buka = menu.classList.toggle("tampil");
+    tombol.setAttribute("aria-expanded", buka ? "true" : "false");
+    tombol.classList.toggle("terbuka", buka);
+  });
+  menu.querySelectorAll(".tab-tombol").forEach(function (b) {
+    b.addEventListener("click", function () {
+      menu.classList.remove("tampil");
+      tombol.classList.remove("terbuka");
+      tombol.setAttribute("aria-expanded", "false");
+    });
+  });
 })();
 
 /* ===== Pengumuman ===== */

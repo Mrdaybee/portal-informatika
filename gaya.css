@@ -870,3 +870,18 @@ body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !importan
   box-shadow: 0 8px 22px rgba(0,200,220,.35) !important; opacity: 1;
 }
 #btnMulaiLatihan:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ===== Tab muncul dari tombol Informatika ===== */
+.nav-ikon { cursor: pointer; font-family: inherit; font-weight: 800; display: inline-flex !important; align-items: center; gap: 7px; }
+.panah-menu { font-size: 11px; transition: transform .3s ease; }
+.nav-ikon.terbuka .panah-menu { transform: rotate(180deg); }
+.menu-tab-di-navbar {
+  max-width: 0; opacity: 0; overflow: hidden; margin-left: 0;
+  transform: translateX(14px); pointer-events: none;
+  transition: max-width .45s ease, opacity .35s ease, transform .35s ease, margin .35s ease;
+}
+.menu-tab-di-navbar.tampil {
+  max-width: 640px; opacity: 1; transform: translateX(0);
+  pointer-events: auto; margin-left: auto; overflow-x: auto;
+}
+@media (max-width: 860px) { .nav-ikon { display: inline-flex !important; } }
