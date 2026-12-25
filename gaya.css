@@ -885,3 +885,6 @@ body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !importan
   pointer-events: auto; margin-left: auto; overflow-x: auto;
 }
 @media (max-width: 860px) { .nav-ikon { display: inline-flex !important; } }
+
+/* Titik jendela pas di dalam kartu */
+.app::before, .materi-kartu::before { right: 48px; top: 16px; }
