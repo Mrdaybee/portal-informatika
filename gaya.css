@@ -888,3 +888,27 @@ body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !importan
 
 /* Titik jendela pas di dalam kartu */
 .app::before, .materi-kartu::before { right: 48px; top: 16px; }
+
+/* Animasi tab keluar masuk dari tombol Informatika */
+.navbar { position: sticky; }
+.menu-tab-di-navbar {
+  position: absolute; right: 64px; top: 50%;
+  transform: translate(30px, -50%) scale(.55);
+  transform-origin: right center;
+  opacity: 0; pointer-events: none; max-width: none; overflow: visible;
+  transition: transform .42s cubic-bezier(.22,1.35,.36,1), opacity .28s ease;
+}
+.menu-tab-di-navbar .tab-tombol { opacity: 0; transform: translateX(26px) scale(.8); transition: all .34s cubic-bezier(.22,1.35,.36,1); }
+.menu-tab-di-navbar.tampil {
+  transform: translate(0, -50%) scale(1); opacity: 1; pointer-events: auto; margin-left: 0;
+}
+.menu-tab-di-navbar.tampil .tab-tombol { opacity: 1; transform: translateX(0) scale(1); }
+.menu-tab-di-navbar.tampil .tab-tombol:nth-child(1) { transition-delay: .16s; }
+.menu-tab-di-navbar.tampil .tab-tombol:nth-child(2) { transition-delay: .12s; }
+.menu-tab-di-navbar.tampil .tab-tombol:nth-child(3) { transition-delay: .08s; }
+.menu-tab-di-navbar.tampil .tab-tombol:nth-child(4) { transition-delay: .04s; }
+.menu-tab-di-navbar.tampil .tab-tombol:nth-child(5) { transition-delay: 0s; }
+@media (max-width: 860px) {
+  .menu-tab-di-navbar { right: 56px; max-width: calc(100vw - 130px); overflow-x: auto; scrollbar-width: none; }
+  .menu-tab-di-navbar::-webkit-scrollbar { display: none; }
+}
