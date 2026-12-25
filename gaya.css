@@ -912,3 +912,7 @@ body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !importan
   .menu-tab-di-navbar { right: 56px; max-width: calc(100vw - 130px); overflow-x: auto; scrollbar-width: none; }
   .menu-tab-di-navbar::-webkit-scrollbar { display: none; }
 }
+
+/* Tab berhenti sebelum tombol Informatika, tidak menimpa */
+.menu-tab-di-navbar { right: 218px; }
+@media (max-width: 860px) { .menu-tab-di-navbar { right: 190px; max-width: calc(100vw - 260px); } }
