@@ -854,3 +854,19 @@ body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !importan
   .nav-kiri > div:last-child { display: none; }
   .navbar { gap: 8px; padding: 8px 10px; }
 }
+
+/* ===== Efek tombol kelas terpilih ===== */
+.tombol-kelas { transition: all .18s ease; cursor: pointer; }
+.tombol-kelas:active { transform: scale(.96); }
+.tombol-kelas.aktif {
+  background: linear-gradient(90deg, #00B8D9, #00D99A) !important;
+  color: #03202B !important; border-color: transparent !important;
+  font-weight: 900; transform: scale(1.06);
+  box-shadow: 0 0 0 3px rgba(0,229,255,.35), 0 8px 20px rgba(0,200,220,.35) !important;
+}
+.tombol-kelas.aktif::before { content: "\f00c  "; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+#btnMulaiLatihan:not(:disabled) {
+  background: linear-gradient(90deg, #00B8D9, #00D99A) !important; color: #03202B !important;
+  box-shadow: 0 8px 22px rgba(0,200,220,.35) !important; opacity: 1;
+}
+#btnMulaiLatihan:disabled { opacity: .45; cursor: not-allowed; }
