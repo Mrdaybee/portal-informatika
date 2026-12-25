@@ -831,3 +831,26 @@ body:not(.terang) .bagian-tab .latihan-lingkaran { background: rgba(0,229,255,.1
 body.terang .bagian-tab .latihan-lingkaran { background: rgba(0,184,217,.10) !important; border-color: rgba(0,140,190,.40) !important; }
 body:not(.terang) .bagian-tab .opsi .huruf { background: rgba(0,229,255,.14) !important; color: #00E5FF !important; }
 body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !important; color: #0086A8 !important; }
+
+/* ===== Satu baris navbar + tab, menempel saat gulir ===== */
+.navbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 14px; flex-wrap: nowrap;
+}
+.menu-tab-di-navbar {
+  display: flex; gap: 6px; margin-left: auto; overflow-x: auto;
+  scrollbar-width: none; padding: 2px;
+}
+.menu-tab-di-navbar::-webkit-scrollbar { display: none; }
+.menu-tab-di-navbar .tab-tombol { padding: 8px 16px; font-size: 13px; white-space: nowrap; }
+.nav-kanan { display: flex; align-items: center; gap: 8px; }
+@media (max-width: 860px) {
+  .nav-ikon { display: none; }
+  .nav-nama { font-size: 14px; white-space: nowrap; }
+  .nav-sub { font-size: 10px; }
+  .menu-tab-di-navbar .tab-tombol { padding: 8px 12px; font-size: 12.5px; }
+}
+@media (max-width: 620px) {
+  .nav-kiri > div:last-child { display: none; }
+  .navbar { gap: 8px; padding: 8px 10px; }
+}
