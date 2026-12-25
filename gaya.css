@@ -656,3 +656,27 @@ body.terang .kaki b { color: #0A2547; }
   background: transparent; border: none; box-shadow: none; border-radius: 0;
 }
 .tombol-tema { display: inline-flex; }
+
+/* ===== Hilangkan claymorphism, ratakan semua elemen ===== */
+* { box-shadow: none !important; }
+.app, .kartu-besar, .materi-kartu { box-shadow: 0 12px 28px rgba(0,0,0,.28) !important; }
+body.terang .app, body.terang .kartu-besar, body.terang .materi-kartu { box-shadow: 0 12px 26px rgba(10,60,120,.12) !important; }
+.buka, .tombol-clay { box-shadow: 0 8px 20px rgba(0,200,220,.25) !important; }
+.app, .kartu-besar, .materi-kartu, .pengumuman { border-radius: 18px !important; }
+.ikon, .nav-logo, .chip, .tombol-kelas, .opsi, .jadwal-hari, .tugas-kartu,
+.latihan-lingkaran, .latihan-skor-chip, .tugas-tenggat { border-radius: 12px !important; }
+.buka, .tombol-clay, .badge, .nav-ikon, .wa-melayang { border-radius: 999px !important; }
+.ikon, .nav-logo, .latihan-lingkaran { border: 1px solid rgba(0,180,220,.40); }
+body.terang .ikon, body.terang .nav-logo, body.terang .latihan-lingkaran { border-color: rgba(0,140,190,.40); }
+.opsi .huruf { background: rgba(0,200,220,.14); color: #00C8E0; border: 1px solid rgba(0,200,220,.45); box-shadow: none !important; }
+body.terang .opsi .huruf { color: #0086A8; }
+.opsi.dipilih { background: rgba(0,200,220,.16) !important; border-color: #00C8E0 !important; }
+.opsi.benar { background: rgba(0,217,154,.18) !important; border-color: #00B37E !important; }
+.opsi.salah { background: rgba(255,80,80,.16) !important; border-color: #E05050 !important; }
+.latihan-umpan.benar { background: rgba(0,217,154,.16) !important; color: #5CFFC0 !important; }
+.latihan-umpan.salah { background: rgba(255,80,80,.14) !important; color: #FFB3B3 !important; }
+body.terang .latihan-umpan.benar { color: #047857 !important; }
+body.terang .latihan-umpan.salah { color: #B42318 !important; }
+.latihan-lingkaran { background: rgba(0,200,220,.10) !important; }
+.materi-catatan { color: #00D99A !important; }
+body.terang .materi-catatan { color: #047857 !important; }
