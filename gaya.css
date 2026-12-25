@@ -785,3 +785,49 @@ body.terang .kaki { color: #647E9C; } body.terang .kaki b { color: #0A2547; }
 body.terang .latihan-progres, body.terang .jadwal-hari .hari { color: #0086A8; }
 body.terang .latihan-skor-chip { color: #0A4A66; background: rgba(0,184,217,.12); border-color: rgba(0,140,190,.38); }
 body.terang .tugas-tenggat { color: #92580A; background: rgba(255,170,0,.16); border-color: rgba(200,130,0,.40); }
+
+/* ===== Paksa semua isi tab mengikuti mode ===== */
+.bagian-tab, .bagian-tab * { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }
+body:not(.terang) .bagian-tab .kartu-besar,
+body:not(.terang) .bagian-tab .materi-kartu,
+body:not(.terang) .bagian-tab .jadwal-hari,
+body:not(.terang) .bagian-tab .tugas-kartu,
+body:not(.terang) .bagian-tab .opsi,
+body:not(.terang) .bagian-tab .tugas-kosong {
+  background: linear-gradient(165deg, rgba(16,36,78,.92), rgba(8,20,48,.94)) !important;
+  border: 1px solid rgba(0,229,255,.30) !important; color: #E8F4FF !important;
+}
+body.terang .bagian-tab .kartu-besar,
+body.terang .bagian-tab .materi-kartu,
+body.terang .bagian-tab .jadwal-hari,
+body.terang .bagian-tab .tugas-kartu,
+body.terang .bagian-tab .opsi,
+body.terang .bagian-tab .tugas-kosong {
+  background: linear-gradient(165deg, #FFFFFF, #F2F8FF) !important;
+  border: 1px solid rgba(0,140,190,.30) !important; color: #10233F !important;
+}
+body:not(.terang) .bagian-tab h2, body:not(.terang) .bagian-tab h3,
+body:not(.terang) .bagian-tab .latihan-soal, body:not(.terang) .bagian-tab .tugas-tingkat,
+body:not(.terang) .bagian-tab .angka { color: #FFFFFF !important; }
+body.terang .bagian-tab h2, body.terang .bagian-tab h3,
+body.terang .bagian-tab .latihan-soal, body.terang .bagian-tab .tugas-tingkat,
+body.terang .bagian-tab .angka { color: #0A2547 !important; }
+body:not(.terang) .bagian-tab p, body:not(.terang) .bagian-tab .label { color: #A9C6E8 !important; }
+body.terang .bagian-tab p, body.terang .bagian-tab .label { color: #47617F !important; }
+body:not(.terang) .bagian-tab .hari, body:not(.terang) .bagian-tab .latihan-progres { color: #7DF3FF !important; }
+body.terang .bagian-tab .hari, body.terang .bagian-tab .latihan-progres { color: #0086A8 !important; }
+body:not(.terang) .bagian-tab .chip { background: rgba(0,255,170,.14) !important; color: #5CFFC0 !important; border-color: rgba(0,255,170,.42) !important; }
+body.terang .bagian-tab .chip { background: rgba(0,217,154,.16) !important; color: #047857 !important; border-color: rgba(0,180,130,.45) !important; }
+body:not(.terang) .bagian-tab .tombol-kelas { background: rgba(0,229,255,.08) !important; color: #BDEFFF !important; border-color: rgba(0,229,255,.38) !important; }
+body.terang .bagian-tab .tombol-kelas { background: rgba(0,184,217,.08) !important; color: #0A4A66 !important; border-color: rgba(0,140,190,.40) !important; }
+.bagian-tab .tombol-kelas.aktif { background: linear-gradient(90deg,#00B8D9,#00D99A) !important; color: #03202B !important; border-color: transparent !important; }
+body:not(.terang) .bagian-tab .materi-catatan { color: #00D99A !important; }
+body.terang .bagian-tab .materi-catatan { color: #047857 !important; }
+body:not(.terang) .bagian-tab .latihan-skor-chip { background: rgba(0,229,255,.12) !important; color: #BDEFFF !important; }
+body.terang .bagian-tab .latihan-skor-chip { background: rgba(0,184,217,.12) !important; color: #0A4A66 !important; }
+body:not(.terang) .bagian-tab .tugas-tenggat { background: rgba(255,170,0,.12) !important; color: #FFD9A8 !important; }
+body.terang .bagian-tab .tugas-tenggat { background: rgba(255,170,0,.16) !important; color: #92580A !important; }
+body:not(.terang) .bagian-tab .latihan-lingkaran { background: rgba(0,229,255,.10) !important; border-color: rgba(0,229,255,.40) !important; }
+body.terang .bagian-tab .latihan-lingkaran { background: rgba(0,184,217,.10) !important; border-color: rgba(0,140,190,.40) !important; }
+body:not(.terang) .bagian-tab .opsi .huruf { background: rgba(0,229,255,.14) !important; color: #00E5FF !important; }
+body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !important; color: #0086A8 !important; }
