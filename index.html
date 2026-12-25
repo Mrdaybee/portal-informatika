@@ -22,7 +22,6 @@
   </div>
   <div class="nav-kanan">
     <div class="nav-ikon"><i class="fa-solid fa-laptop-code"></i> Informatika</div>
-    <button type="button" class="tombol-tema" id="tombolTema" aria-label="Ganti ke mode gelap"><i class="fa-solid fa-moon"></i></button>
   </div>
 </nav>
 
@@ -30,7 +29,7 @@
   <div class="hero">
     <div class="logo-wrap"><img src="https://raw.githubusercontent.com/Mrdaybee/logo-sekolah/main/logo-sekolah-smp-tajam.png" alt="Logo SMP Bhakti Pertiwi"></div>
     <span class="badge"><i class="fa-solid fa-terminal"></i>&nbsp; &gt;_ belajar_informatika = True</span>
-    <h1>&lt;Portal Informatika /&gt;<br><span class="grad">SMP Bhakti Pertiwi</span></h1>
+    <h1>Portal Informatika<br><span class="grad">SMP Bhakti Pertiwi</span></h1>
     <p class="sub">Selamat datang! Satu pintu untuk melihat nilai ASAS, mengerjakan ulangan harian, remedial, dan pengayaan Informatika.</p>
   </div>
 
@@ -237,24 +236,6 @@ document.querySelectorAll("[data-materi]").forEach(function (kartu) {
   var pesan = encodeURIComponent("Halo Mr Bee, saya siswa SMP Bhakti Pertiwi. Saya butuh bantuan soal Portal Informatika.");
   tombol.setAttribute("href", "https://wa.me/" + nomor + "?text=" + pesan);
   tombol.classList.add("tampil");
-})();
-
-/* ===== Mode gelap ===== */
-(function () {
-  var tombol = document.getElementById("tombolTema");
-  var ikon = tombol.querySelector("i");
-  function terapkan(gelap) {
-    document.body.classList.toggle("gelap", gelap);
-    ikon.className = gelap ? "fa-solid fa-sun" : "fa-solid fa-moon";
-    tombol.setAttribute("aria-label", gelap ? "Ganti ke mode terang" : "Ganti ke mode gelap");
-    try { localStorage.setItem("portal-tema", gelap ? "gelap" : "terang"); } catch (e) {}
-  }
-  var tersimpan = null;
-  try { tersimpan = localStorage.getItem("portal-tema"); } catch (e) {}
-  terapkan(tersimpan === "gelap");
-  tombol.addEventListener("click", function () {
-    terapkan(!document.body.classList.contains("gelap"));
-  });
 })();
 
 /* ===== Daftar tugas per rombel (data tugas di tugas.js) ===== */
