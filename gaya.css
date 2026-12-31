@@ -967,3 +967,37 @@ body.terang #btnMulaiLatihan:disabled {
   .jadwal-pengingat { padding: 12px 16px; font-size: 13.5px; margin-top: 16px; }
   .jadwal-pengingat .ikon-umum { width: 38px; height: 38px; font-size: 16px; }
 }
+
+/* ===== Admin Portal Informatika ===== */
+.tombol-admin { display:inline-flex; align-items:center; gap:7px; cursor:pointer; font:inherit; font-weight:900; padding:9px 14px; border-radius:999px; }
+body.admin-terbuka { overflow:hidden; }
+.admin-latar { position:fixed; inset:0; z-index:100; background:rgba(2,8,24,.72); backdrop-filter:blur(6px); display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; padding:24px 14px 110px; }
+.admin-modal { width:min(860px,100%); background:#0A1735; color:#E8F4FF; border:1px solid rgba(0,229,255,.35); border-radius:22px; padding:22px; box-shadow:0 24px 70px rgba(0,0,0,.45); }
+body.terang .admin-modal { background:#FFFFFF; color:#10233F; border-color:rgba(0,140,190,.35); }
+.admin-kepala { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.admin-kepala h2 { margin:0; font-size:24px; }
+.admin-tutup { border:1px solid rgba(0,229,255,.35); background:rgba(0,229,255,.10); color:inherit; width:42px; height:42px; border-radius:50%; cursor:pointer; font-size:17px; }
+.admin-modal h3 { margin:28px 0 12px; color:#00E5FF; }
+body.terang .admin-modal h3 { color:#0086A8; }
+.admin-label { display:block; font-weight:900; margin:12px 0; }
+.admin-label input, .admin-label textarea, .admin-label select { display:block; width:100%; box-sizing:border-box; margin-top:6px; padding:12px 14px; border-radius:14px; border:1px solid rgba(0,229,255,.35); background:rgba(0,229,255,.07); color:inherit; font:inherit; font-weight:700; }
+body.terang .admin-label input, body.terang .admin-label textarea, body.terang .admin-label select { border-color:rgba(0,140,190,.35); background:rgba(0,184,217,.06); }
+.admin-label textarea { min-height:76px; resize:vertical; }
+.admin-pilihan { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 16px; }
+.admin-kartu { border:1px solid rgba(0,229,255,.25); border-radius:18px; padding:16px; margin:14px 0; background:rgba(0,229,255,.05); }
+body.terang .admin-kartu { border-color:rgba(0,140,190,.25); background:rgba(0,184,217,.05); }
+.admin-kartu h4 { margin:0 0 8px; }
+.admin-utama, .admin-tambah { border:none; cursor:pointer; font:inherit; font-weight:900; border-radius:999px; padding:12px 20px; background:linear-gradient(90deg,#00B8D9,#00D99A); color:#03202B; }
+.admin-utama:disabled { opacity:.55; cursor:wait; }
+.admin-hapus, .admin-keluar { border:1px solid rgba(255,120,150,.55); cursor:pointer; font:inherit; font-weight:900; border-radius:999px; padding:10px 16px; background:rgba(255,80,120,.12); color:#FFB3C2; }
+body.terang .admin-hapus, body.terang .admin-keluar { color:#B42345; }
+.admin-pesan { min-height:24px; font-weight:900; color:#5CFFC0; }
+body.terang .admin-pesan { color:#007A55; }
+.admin-aksi { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+@media (max-width:720px) {
+  .tombol-admin { padding:9px 11px; }
+  .tombol-admin span { display:none; }
+  .admin-latar { padding:12px 8px 110px; }
+  .admin-modal { padding:16px; border-radius:18px; }
+  .admin-kepala h2 { font-size:20px; }
+}
