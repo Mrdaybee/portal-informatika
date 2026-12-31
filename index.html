@@ -20,15 +20,14 @@
       <div class="nav-sub">PORTAL INFORMATIKA</div>
     </div>
   </div>
-  <nav class="menu-tab-di-navbar" id="menuTab">
-  <button type="button" class="tab-tombol aktif" data-tab="tab-beranda"><i class="fa-solid fa-house"></i> Beranda</button>
-  <button type="button" class="tab-tombol" data-tab="jadwal"><i class="fa-solid fa-calendar-days"></i> Jadwal</button>
-  <button type="button" class="tab-tombol" data-tab="tugas"><i class="fa-solid fa-clipboard-list"></i> Tugas</button>
-  <button type="button" class="tab-tombol" data-tab="materi"><i class="fa-solid fa-book-open"></i> Materi</button>
-  <button type="button" class="tab-tombol" data-tab="latihan"><i class="fa-solid fa-dumbbell"></i> Latihan</button>
-</nav>
+  <div class="menu-tab-di-navbar" id="menuTab" role="navigation" aria-label="Menu utama">
+  <button type="button" class="tab-tombol aktif" data-tab="tab-beranda"><i class="fa-solid fa-house"></i><span>Beranda</span></button>
+  <button type="button" class="tab-tombol" data-tab="jadwal"><i class="fa-solid fa-calendar-days"></i><span>Jadwal</span></button>
+  <button type="button" class="tab-tombol" data-tab="tugas"><i class="fa-solid fa-clipboard-list"></i><span>Tugas</span></button>
+  <button type="button" class="tab-tombol" data-tab="materi"><i class="fa-solid fa-book-open"></i><span>Materi</span></button>
+  <button type="button" class="tab-tombol" data-tab="latihan"><i class="fa-solid fa-dumbbell"></i><span>Latihan</span></button>
+</div>
   <div class="nav-kanan">
-    <button type="button" class="nav-ikon" id="tombolMenuTab" aria-expanded="false"><i class="fa-solid fa-laptop-code"></i> Informatika <i class="fa-solid fa-chevron-down panah-menu"></i></button>
     <button type="button" class="tombol-tema" id="tombolTema" aria-label="Ganti ke mode terang"><i class="fa-solid fa-sun"></i></button>
   </div>
 </nav>
@@ -233,23 +232,6 @@
 })();
 
 
-/* ===== Tombol Informatika buka tutup tab ===== */
-(function () {
-  var tombol = document.getElementById("tombolMenuTab");
-  var menu = document.querySelector(".menu-tab-di-navbar");
-  tombol.addEventListener("click", function () {
-    var buka = menu.classList.toggle("tampil");
-    tombol.setAttribute("aria-expanded", buka ? "true" : "false");
-    tombol.classList.toggle("terbuka", buka);
-  });
-  menu.querySelectorAll(".tab-tombol").forEach(function (b) {
-    b.addEventListener("click", function () {
-      menu.classList.remove("tampil");
-      tombol.classList.remove("terbuka");
-      tombol.setAttribute("aria-expanded", "false");
-    });
-  });
-})();
 
 /* ===== Pengumuman ===== */
 (function () {

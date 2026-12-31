@@ -871,48 +871,43 @@ body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !importan
 }
 #btnMulaiLatihan:disabled { opacity: .45; cursor: not-allowed; }
 
-/* ===== Tab muncul dari tombol Informatika ===== */
-.nav-ikon { cursor: pointer; font-family: inherit; font-weight: 800; display: inline-flex !important; align-items: center; gap: 7px; }
-.panah-menu { font-size: 11px; transition: transform .3s ease; }
-.nav-ikon.terbuka .panah-menu { transform: rotate(180deg); }
+/* ===== Navigasi permanen: desktop di navbar, HP bilah bawah ===== */
 .menu-tab-di-navbar {
-  max-width: 0; opacity: 0; overflow: hidden; margin-left: 0;
-  transform: translateX(14px); pointer-events: none;
-  transition: max-width .45s ease, opacity .35s ease, transform .35s ease, margin .35s ease;
+  position: static; transform: none; opacity: 1; pointer-events: auto;
+  max-width: none; overflow: visible; margin-left: auto;
+  display: flex; gap: 6px; align-items: center;
 }
-.menu-tab-di-navbar.tampil {
-  max-width: 640px; opacity: 1; transform: translateX(0);
-  pointer-events: auto; margin-left: auto; overflow-x: auto;
+.menu-tab-di-navbar .tab-tombol {
+  opacity: 1; transform: none; transition: all .2s ease;
+  display: inline-flex; align-items: center; gap: 7px;
 }
-@media (max-width: 860px) { .nav-ikon { display: inline-flex !important; } }
-
-/* Titik jendela pas di dalam kartu */
-.app::before, .materi-kartu::before { right: 48px; top: 16px; }
-
-/* Animasi tab keluar masuk dari tombol Informatika */
-.navbar { position: sticky; }
-.menu-tab-di-navbar {
-  position: absolute; right: 64px; top: 50%;
-  transform: translate(30px, -50%) scale(.55);
-  transform-origin: right center;
-  opacity: 0; pointer-events: none; max-width: none; overflow: visible;
-  transition: transform .42s cubic-bezier(.22,1.35,.36,1), opacity .28s ease;
+.nav-kanan { margin-left: 4px; }
+@media (max-width: 960px) {
+  .menu-tab-di-navbar .tab-tombol { padding: 8px 11px; font-size: 12.5px; }
+  .nav-nama { font-size: 14px; white-space: nowrap; }
+  .nav-sub { font-size: 10px; }
 }
-.menu-tab-di-navbar .tab-tombol { opacity: 0; transform: translateX(26px) scale(.8); transition: all .34s cubic-bezier(.22,1.35,.36,1); }
-.menu-tab-di-navbar.tampil {
-  transform: translate(0, -50%) scale(1); opacity: 1; pointer-events: auto; margin-left: 0;
+@media (max-width: 720px) {
+  .nav-kanan { margin-left: auto; }
+  .menu-tab-di-navbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    margin-left: 0; gap: 2px; padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+    background: rgba(6,17,40,.94); backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(0,229,255,.30);
+  }
+  body.terang .menu-tab-di-navbar {
+    background: rgba(255,255,255,.95); border-top-color: rgba(0,140,190,.30);
+  }
+  .menu-tab-di-navbar .tab-tombol {
+    flex: 1; flex-direction: column; gap: 3px;
+    padding: 7px 2px; font-size: 11px; font-weight: 800;
+    border: none; background: transparent; border-radius: 12px;
+  }
+  .menu-tab-di-navbar .tab-tombol i { font-size: 19px; }
+  .menu-tab-di-navbar .tab-tombol.aktif {
+    background: linear-gradient(90deg, #00B8D9, #00D99A); color: #03202B;
+  }
+  .wrap { padding-bottom: 118px; }
+  .kaki { margin-bottom: 10px; }
+  .wa-melayang { bottom: 96px; }
 }
-.menu-tab-di-navbar.tampil .tab-tombol { opacity: 1; transform: translateX(0) scale(1); }
-.menu-tab-di-navbar.tampil .tab-tombol:nth-child(1) { transition-delay: .16s; }
-.menu-tab-di-navbar.tampil .tab-tombol:nth-child(2) { transition-delay: .12s; }
-.menu-tab-di-navbar.tampil .tab-tombol:nth-child(3) { transition-delay: .08s; }
-.menu-tab-di-navbar.tampil .tab-tombol:nth-child(4) { transition-delay: .04s; }
-.menu-tab-di-navbar.tampil .tab-tombol:nth-child(5) { transition-delay: 0s; }
-@media (max-width: 860px) {
-  .menu-tab-di-navbar { right: 56px; max-width: calc(100vw - 130px); overflow-x: auto; scrollbar-width: none; }
-  .menu-tab-di-navbar::-webkit-scrollbar { display: none; }
-}
-
-/* Tab berhenti sebelum tombol Informatika, tidak menimpa */
-.menu-tab-di-navbar { right: 218px; }
-@media (max-width: 860px) { .menu-tab-di-navbar { right: 190px; max-width: calc(100vw - 260px); } }
