@@ -9,7 +9,7 @@ var KONFIGURASI = {
 
   /* Teks bar pengumuman di atas kartu aplikasi.
      Kosongkan teksnya bila pengumuman ingin disembunyikan. */
-  pengumuman: "Remedial dan Pengayaan Informatika dibuka hari ini, Rabu 16 Desember 2026 pukul 17.00 WIB. Bagi yang belum mengerjakan, silakan masuk lewat kartu Remedial dan Pengayaan di bawah ini ya.",
+  pengumuman: "Selamat datang di semester genap. Jadwal Informatika, tugas, materi, dan latihan soal bisa diakses lewat menu ya. Semangat belajarnya.",
 
   /* Tautan materi tiap kelas. Isi dengan alamat tautan aslinya,
      contoh "https://...". Selama kosong, kartu materi

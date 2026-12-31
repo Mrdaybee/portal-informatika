@@ -923,3 +923,47 @@ body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !importan
     width: 42px; height: 42px; flex: none; font-size: 17px;
   }
 }
+
+/* ===== Perbaikan 1 Jan 2027: pengingat jadwal, materi segera hadir, tombol latihan ===== */
+.jadwal-pengingat {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 18px; padding: 14px 20px; border-radius: 18px;
+  background: rgba(0,255,170,.07); color: #D9F7FF;
+  border: 1px solid rgba(0,255,170,.35);
+  font-size: 14.5px; font-weight: 800; line-height: 1.5;
+}
+.jadwal-pengingat .ikon-umum {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: #03202B;
+  background: linear-gradient(90deg, #00B8D9, #00D99A);
+}
+body.terang .jadwal-pengingat {
+  background: rgba(0,217,154,.10); color: #0A3A55;
+  border-color: rgba(0,160,120,.40);
+}
+.materi-kartu.belum-ada {
+  opacity: .55; cursor: default; filter: saturate(.4);
+}
+.materi-kartu.belum-ada:hover, .materi-kartu.belum-ada:active {
+  transform: none; border-color: rgba(0,229,255,.30);
+  box-shadow: 0 12px 28px rgba(0,0,0,.28) !important;
+}
+body.terang .materi-kartu.belum-ada:hover, body.terang .materi-kartu.belum-ada:active {
+  border-color: rgba(0,140,190,.30);
+  box-shadow: 0 12px 26px rgba(10,60,120,.12) !important;
+}
+#btnMulaiLatihan:disabled {
+  opacity: 1; cursor: not-allowed;
+  background: rgba(0,229,255,.10) !important; color: #BDEFFF !important;
+  border: 1px dashed rgba(0,229,255,.50) !important;
+  box-shadow: none !important;
+}
+body.terang #btnMulaiLatihan:disabled {
+  background: rgba(0,184,217,.12) !important; color: #0A4A66 !important;
+  border-color: rgba(0,140,190,.55) !important;
+}
+@media (max-width: 720px) {
+  .jadwal-pengingat { padding: 12px 16px; font-size: 13.5px; margin-top: 16px; }
+  .jadwal-pengingat .ikon-umum { width: 38px; height: 38px; font-size: 16px; }
+}

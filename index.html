@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal Informatika - SMP Bhakti Pertiwi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="gaya.css">
@@ -33,7 +36,7 @@
 </nav>
 
 <div class="wrap">
-  <div class="hero">
+  <div class="hero" id="heroBeranda">
     <div class="logo-wrap"><img src="https://raw.githubusercontent.com/Mrdaybee/logo-sekolah/main/logo-sekolah-smp-tajam.png" alt="Logo SMP Bhakti Pertiwi"></div>
     <span class="badge"><i class="fa-solid fa-terminal"></i>&nbsp; &gt;_ belajar_informatika = True</span>
     <h1>Portal Informatika<br><span class="grad">SMP Bhakti Pertiwi</span></h1>
@@ -46,6 +49,10 @@
   </div>
 
   <section class="bagian-tab" id="tab-beranda">
+  <div class="jadwal-pengingat" id="jadwalPengingat">
+    <span class="ikon-umum"><i class="fa-solid fa-calendar-check"></i></span>
+    <span id="jadwalPengingatTeks"></span>
+  </div>
   <div class="grid">
     <a class="app" href="https://script.google.com/macros/s/AKfycbyEBRXXme-ow_p2ayycns65Lcvc6z6UPNSvYfwcrTbc2JvTs_kTu9tFDolLRbpVOU5v-Q/exec">
       <div class="app-atas">
@@ -184,7 +191,7 @@
           <button type="button" class="tombol-kelas" data-kelas="9">Kelas 9</button>
         </div>
         <div class="latihan-tombol">
-          <button type="button" class="tombol-clay" id="btnMulaiLatihan" disabled>Mulai Latihan <i class="fa-solid fa-play"></i></button>
+          <button type="button" class="tombol-clay" id="btnMulaiLatihan" disabled>Pilih Kelas Dulu <i class="fa-solid fa-hand-pointer"></i></button>
         </div>
       </div>
       <div id="latihanJalan" style="display:none">
@@ -204,7 +211,7 @@
     </div>
   </section>
 
-  <p class="kaki">© 2026 <b>SMP Bhakti Pertiwi</b>. Portal Informatika - dikelola oleh Mr Bee.</p>
+  <p class="kaki">© 2027 <b>SMP Bhakti Pertiwi</b>. Portal Informatika - dikelola oleh Mr Bee.</p>
 </div>
 <a class="wa-melayang" id="tombolWa" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Hubungi Mr Bee</a>
 
@@ -222,6 +229,9 @@
     document.querySelectorAll(".bagian-tab").forEach(function (sec) {
       sec.style.display = sec.id === id ? "" : "none";
     });
+    var diBeranda = id === "tab-beranda";
+    document.getElementById("heroBeranda").style.display = diBeranda ? "" : "none";
+    document.getElementById("pengumuman").style.display = diBeranda ? "" : "none";
     try { history.replaceState(null, "", "#" + id); } catch (e) {}
   }
   tombol.forEach(function (b) {
@@ -232,6 +242,39 @@
 })();
 
 
+
+
+/* ===== Pengingat jadwal Informatika hari ini dan berikutnya ===== */
+(function () {
+  var JADWAL = { 3: ["8B"], 4: ["9B"], 5: ["7B", "9A", "7A"], 6: ["8C", "7C", "8A"] };
+  var NAMA_HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  function daftarKelas(kelas) {
+    if (kelas.length === 1) return "kelas " + kelas[0];
+    return "kelas " + kelas.slice(0, -1).join(", ") + " dan " + kelas[kelas.length - 1];
+  }
+  function berikutnya(dariHari) {
+    for (var i = 1; i <= 7; i++) {
+      var hari = (dariHari + i) % 7;
+      if (JADWAL[hari]) return { hari: hari, kelas: JADWAL[hari], jarak: i };
+    }
+    return null;
+  }
+  var hariIni = new Date().getDay();
+  var besok = (hariIni + 1) % 7;
+  var teks = "";
+  if (JADWAL[hariIni]) {
+    teks += "Hari ini " + NAMA_HARI[hariIni] + ", " + daftarKelas(JADWAL[hariIni]) + " belajar Informatika. ";
+  } else {
+    teks += "Hari ini " + NAMA_HARI[hariIni] + ", tidak ada jadwal Informatika. ";
+  }
+  if (JADWAL[besok]) {
+    teks += "Besok " + NAMA_HARI[besok] + ", giliran " + daftarKelas(JADWAL[besok]) + ".";
+  } else {
+    var lanjut = berikutnya(hariIni);
+    teks += "Jadwal berikutnya " + NAMA_HARI[lanjut.hari] + ", " + daftarKelas(lanjut.kelas) + " belajar Informatika.";
+  }
+  document.getElementById("jadwalPengingatTeks").textContent = teks;
+})();
 
 /* ===== Pengumuman ===== */
 (function () {
@@ -246,13 +289,19 @@ document.querySelectorAll("[data-materi]").forEach(function (kartu) {
   var tautan = (KONFIGURASI.materi[kartu.getAttribute("data-materi")] || "").trim();
   var catatan = kartu.querySelector("[data-catatan-materi]");
   if (tautan) {
+    kartu.classList.remove("belum-ada");
+    kartu.removeAttribute("aria-disabled");
+    kartu.removeAttribute("tabindex");
     kartu.setAttribute("href", tautan);
     kartu.setAttribute("target", "_blank");
     kartu.setAttribute("rel", "noopener");
     catatan.textContent = "Ketuk untuk membuka materi";
   } else {
-    kartu.setAttribute("href", "#materi");
-    catatan.textContent = "Tautan materi segera ditambahkan Mr Bee";
+    kartu.classList.add("belum-ada");
+    kartu.removeAttribute("href");
+    kartu.setAttribute("aria-disabled", "true");
+    kartu.setAttribute("tabindex", "-1");
+    catatan.textContent = "Segera hadir, tautan materi segera ditambahkan Mr Bee";
   }
 });
 
@@ -456,7 +505,9 @@ elLatihan("latihanKelas").querySelectorAll(".tombol-kelas").forEach(function (b)
     elLatihan("latihanKelas").querySelectorAll(".tombol-kelas").forEach(function (o) {
       o.classList.toggle("aktif", o === b);
     });
-    elLatihan("btnMulaiLatihan").disabled = false;
+    var btnMulai = elLatihan("btnMulaiLatihan");
+    btnMulai.disabled = false;
+    btnMulai.innerHTML = 'Mulai Latihan <i class="fa-solid fa-play"></i>';
   });
 });
 elLatihan("btnMulaiLatihan").addEventListener("click", mulaiLatihan);
