@@ -911,3 +911,15 @@ body.terang .bagian-tab .opsi .huruf { background: rgba(0,184,217,.14) !importan
   .kaki { margin-bottom: 10px; }
   .wa-melayang { bottom: 96px; }
 }
+
+/* ===== Perbaikan HP: bilah benar di bawah, tombol tema tampil ===== */
+@media (max-width: 720px) {
+  .navbar, body.gelap .navbar, body.terang .navbar {
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
+  .nav-kanan { margin-left: auto; flex: none; }
+  .tombol-tema {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    width: 42px; height: 42px; flex: none; font-size: 17px;
+  }
+}
